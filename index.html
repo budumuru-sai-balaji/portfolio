@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Balaji Budumuru — Technical Business Analyst</title>
+<meta name="description" content="Sai Balaji Budumuru — Technical Business Analyst (Transitioning), .NET Developer background in aviation safety and railway IoT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A1928;
+    --panel:#0F2440;
+    --panel-2:#132B4C;
+    --paper:#EDEFE9;
+    --paper-dim:#B9C3CE;
+    --slate:#7E93AC;
+    --teal:#3FBFA8;
+    --teal-dim:#1E5F55;
+    --gold:#D8AE4D;
+    --line:rgba(237,239,233,0.12);
+    --radius:2px;
+    --disp: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  ::selection{background:var(--teal-dim);color:var(--paper);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Layout shell ---------- */
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  /* ---------- Spine (traceability motif) ---------- */
+  .spine-section{
+    position:relative;
+    padding:88px 0 8px;
+    border-top:1px solid var(--line);
+  }
+  .spine-tag{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:var(--teal);
+    margin-bottom:34px;
+    text-transform:uppercase;
+  }
+  .spine-tag::before{
+    content:"";
+    width:22px;height:1px;
+    background:var(--teal);
+    display:inline-block;
+  }
+  .spine-tag .id{ color:var(--gold); }
+  .spine-tag .sep{ color:var(--slate); }
+
+  /* ---------- Top bar ---------- */
+  header.top{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,25,40,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header.top .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--paper-dim);
+  }
+  .brand strong{ color:var(--paper); font-weight:600; }
+  nav.links{ display:flex; gap:28px; font-family:var(--mono); font-size:12px; letter-spacing:0.06em; }
+  nav.links a{ color:var(--paper-dim); text-decoration:none; transition:color .2s; }
+  nav.links a:hover{ color:var(--teal); }
+  @media (max-width:640px){ nav.links{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:96px 0 72px;
+    position:relative;
+    overflow:hidden;
+  }
+  .stamp{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid rgba(216,174,77,0.4);
+    padding:7px 14px;
+    border-radius:100px;
+    margin-bottom:34px;
+  }
+  .stamp .dot{ width:6px;height:6px;border-radius:50%;background:var(--gold); box-shadow:0 0 8px var(--gold); }
+
+  h1.name{
+    font-family:var(--disp);
+    font-weight:600;
+    font-size:clamp(40px,7vw,74px);
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    max-width:900px;
+  }
+  .role-line{
+    font-family:var(--disp);
+    font-size:clamp(18px,2.4vw,26px);
+    color:var(--teal);
+    margin-top:18px;
+    font-weight:500;
+  }
+  .role-line .arrow{ color:var(--slate); margin:0 10px; }
+
+  .hero-sub{
+    max-width:640px;
+    margin-top:26px;
+    color:var(--paper-dim);
+    font-size:16px;
+  }
+
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:22px;
+    margin-top:44px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--slate);
+  }
+  .hero-meta a{ text-decoration:none; color:var(--paper-dim); border-bottom:1px solid var(--line); padding-bottom:2px; transition:color .2s,border-color .2s; }
+  .hero-meta a:hover{ color:var(--teal); border-color:var(--teal); }
+
+  /* translation strip signature */
+  .translate-strip{
+    margin-top:64px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .translate-strip .row{
+    display:grid;
+    grid-template-columns:1fr 44px 1fr;
+    align-items:center;
+  }
+  @media (max-width:720px){ .translate-strip .row{ grid-template-columns:1fr; } }
+  .translate-strip .cell{
+    padding:22px 26px;
+  }
+  .translate-strip .cell.left{ border-right:1px solid var(--line); }
+  @media (max-width:720px){ .translate-strip .cell.left{ border-right:none; border-bottom:1px solid var(--line);} }
+  .translate-strip .label{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--slate); margin-bottom:8px;
+  }
+  .translate-strip .text{ font-size:14.5px; color:var(--paper-dim); }
+  .translate-strip .mid{
+    display:flex; align-items:center; justify-content:center;
+    color:var(--teal); font-size:18px;
+  }
+  @media (max-width:720px){ .translate-strip .mid{ padding:6px 0; transform:rotate(90deg);} }
+
+  /* ---------- Section headings ---------- */
+  h2.h{
+    font-family:var(--disp);
+    font-size:clamp(26px,3.4vw,36px);
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin-bottom:20px;
+  }
+  p.lede{ color:var(--paper-dim); max-width:680px; font-size:15.5px; margin-bottom:8px;}
+
+  /* ---------- Summary ---------- */
+  .summary-text{
+    max-width:760px;
+    font-size:17px;
+    color:var(--paper);
+    line-height:1.75;
+  }
+  .summary-text strong{ color:var(--teal); font-weight:600; }
+
+  /* ---------- Competencies ---------- */
+  .comp-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:8px;
+  }
+  @media (max-width:720px){ .comp-grid{ grid-template-columns:1fr; } }
+  .comp-card{
+    background:var(--ink);
+    padding:28px 30px;
+  }
+  .comp-card .k{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .comp-card h3{
+    font-family:var(--disp);
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .comp-card p{ color:var(--paper-dim); font-size:14px; }
+
+  /* ---------- Experience timeline ---------- */
+  .tl{ position:relative; margin-top:12px; }
+  .tl::before{
+    content:"";
+    position:absolute; left:0; top:6px; bottom:6px;
+    width:1px;
+    background:var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding:0 0 56px 34px;
+  }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:"";
+    position:absolute; left:-4px; top:6px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--ink);
+    border:2px solid var(--teal);
+  }
+  .tl-item .when{
+    font-family:var(--mono); font-size:11.5px; color:var(--slate); letter-spacing:0.06em; margin-bottom:6px;
+  }
+  .tl-item h3{
+    font-family:var(--disp); font-size:21px; font-weight:600;
+  }
+  .tl-item .org{ color:var(--teal); font-size:14.5px; margin-top:2px; margin-bottom:6px; }
+  .tl-item .context{ color:var(--slate); font-size:13.5px; font-style:italic; margin-bottom:14px; }
+  .tl-item ul{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .tl-item li{
+    color:var(--paper-dim); font-size:14.5px; padding-left:18px; position:relative;
+  }
+  .tl-item li::before{
+    content:"—"; position:absolute; left:0; color:var(--slate);
+  }
+
+  /* ---------- Project ---------- */
+  .project-card{
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:40px;
+    border-radius:var(--radius);
+  }
+  @media (max-width:640px){ .project-card{ padding:28px 22px; } }
+  .project-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:18px; }
+  .project-card h3{ font-family:var(--disp); font-size:26px; font-weight:600; }
+  .badge-demo{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--gold); border:1px solid rgba(216,174,77,0.4); padding:5px 10px; border-radius:100px;
+    white-space:nowrap;
+  }
+  .project-desc{ color:var(--paper-dim); font-size:15px; max-width:680px; margin-bottom:26px; }
+  .feature-row{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px; }
+  .feature-tag{
+    font-family:var(--mono); font-size:12px; color:var(--paper-dim);
+    border:1px solid var(--line); padding:6px 12px; border-radius:100px;
+  }
+  .project-list{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .project-list li{ color:var(--paper-dim); font-size:14.5px; padding-left:18px; position:relative; }
+  .project-list li::before{ content:"—"; position:absolute; left:0; color:var(--slate); }
+
+  /* ---------- Certifications (stamp grid) ---------- */
+  .cert-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:8px;
+  }
+  @media (max-width:640px){ .cert-grid{ grid-template-columns:1fr; } }
+  .cert{
+    border:1px dashed var(--line);
+    padding:18px 20px;
+    display:flex; justify-content:space-between; align-items:center; gap:14px;
+  }
+  .cert .name{ font-size:14.5px; color:var(--paper); }
+  .cert .date{ font-family:var(--mono); font-size:11px; color:var(--slate); white-space:nowrap; }
+
+  /* ---------- Education / languages ---------- */
+  .two-col{ display:grid; grid-template-columns:1.3fr 1fr; gap:60px; }
+  @media (max-width:720px){ .two-col{ grid-template-columns:1fr; gap:36px; } }
+  .edu h3{ font-family:var(--disp); font-size:20px; font-weight:600; margin-bottom:6px; }
+  .edu .org{ color:var(--teal); font-size:14.5px; margin-bottom:4px; }
+  .edu .when{ font-family:var(--mono); font-size:12px; color:var(--slate); }
+  .lang-row{ display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line); font-size:14.5px; }
+  .lang-row:last-child{ border-bottom:none; }
+  .lang-row .lvl{ color:var(--slate); font-family:var(--mono); font-size:12px; }
+
+  /* ---------- Footer / contact ---------- */
+  footer{
+    margin-top:60px;
+    padding:70px 0 50px;
+    border-top:1px solid var(--line);
+  }
+  footer .cta h2{
+    font-family:var(--disp); font-size:clamp(28px,4vw,42px); font-weight:600; max-width:640px; margin-bottom:24px;
+  }
+  .contact-links{ display:flex; flex-wrap:wrap; gap:16px; margin-top:8px; }
+  .contact-links a{
+    text-decoration:none;
+    font-family:var(--mono); font-size:13px;
+    border:1px solid var(--line);
+    padding:12px 20px;
+    color:var(--paper);
+    transition:border-color .2s, color .2s;
+    border-radius:100px;
+  }
+  .contact-links a:hover{ border-color:var(--teal); color:var(--teal); }
+  .foot-note{
+    margin-top:56px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:var(--mono); font-size:11.5px; color:var(--slate);
+  }
+
+  /* scroll reveal */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><strong>SAI BALAJI BUDUMURU</strong> · TBA</div>
+    <nav class="links">
+      <a href="#summary">Summary</a>
+      <a href="#experience">Experience</a>
+      <a href="#project">Project</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="stamp"><span class="dot"></span>Open to Remote / Hybrid · Bengaluru · Hyderabad · Visakhapatnam · Chennai</div>
+    <h1 class="name">Sai Balaji<br>Budumuru</h1>
+    <div class="role-line">.NET Developer<span class="arrow">→</span>Technical Business Analyst</div>
+    <p class="hero-sub">2+ years building regulation-driven software in aviation safety and railway IoT. Now formalizing the requirements-and-translation work I was already doing — turning what stakeholders need into specs a dev team can actually build.</p>
+
+    <div class="translate-strip">
+      <div class="row">
+        <div class="cell left">
+          <div class="label">What a stakeholder says</div>
+          <div class="text">"We need to know if a hazard report has been escalated before it becomes a compliance issue."</div>
+        </div>
+        <div class="mid">→</div>
+        <div class="cell">
+          <div class="label">What gets built</div>
+          <div class="text">Multi-tier escalation workflow, validation rules, and a Central Risk Register feeding leadership visibility.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <a href="mailto:budumurusaibalaji13@gmail.com">budumurusaibalaji13@gmail.com</a>
+      <span>Visakhapatnam, Andhra Pradesh, India</span>
+      <a href="https://linkedin.com/in/sai-balaji-budumuru" target="_blank" rel="noopener">linkedin.com/in/sai-balaji-budumuru</a>
+      <a href="https://github.com/budumuru-sai-balaji" target="_blank" rel="noopener">github.com/budumuru-sai-balaji</a>
+    </div>
+  </div>
+</section>
+
+<section class="spine-section reveal" id="summary">
+  <div class="wrap">
+    <div class="spine-tag"><span class="id">REQ-01</span><span class="sep">/</span>SUMMARY</div>
+    <h2 class="h">Why the developer background matters</h2>
+    <p class="summary-text">
+      Technical Business Analyst <em>(transitioning)</em> with 2+ years of hands-on .NET development in aviation safety/compliance and railway IoT — bringing a rare ability to <strong>translate business requirements into technical specifications</strong> and <strong>validate technical feasibility</strong> before it becomes a costly problem downstream. Building BA foundations through structured coursework and applying them hands-on through a self-directed civic-tech project, gathering and iterating on requirements from real stakeholder feedback. Comfortable on both sides of the requirements conversation: business stakeholders defining the problem, developers translating it into a buildable spec.
+    </p>
+  </div>
+</section>
+
+<section class="spine-section reveal" id="competencies">
+  <div class="wrap">
+    <div class="spine-tag"><span class="id">REQ-02</span><span class="sep">/</span>CORE COMPETENCIES</div>
+    <h2 class="h">Where BA meets build</h2>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="k">Foundations</div>
+        <h3>Business Analysis</h3>
+        <p>Requirements gathering, process mapping, stakeholder communication, gap analysis, Agile/Scrum — via Alison Business Analysis Fundamentals coursework.</p>
+      </div>
+      <div class="comp-card">
+        <div class="k">Translation</div>
+        <h3>Technical Specs</h3>
+        <p>Reading &amp; writing technical specs, API/data flow documentation, non-functional requirements (NFRs), feasibility validation, SQL querying &amp; data analysis.</p>
+      </div>
+      <div class="comp-card">
+        <div class="k">Toolset</div>
+        <h3>Working Tools</h3>
+        <p>SQL Server Management Studio, Postman, Git, Visual Studio, Microsoft Azure, documentation in Word/PPT.</p>
+      </div>
+      <div class="comp-card">
+        <div class="k">Exposure</div>
+        <h3>Domain Depth</h3>
+        <p>Aviation safety &amp; regulatory compliance (DGCA), risk management &amp; hazard assessment, railway IoT, civic/government workflows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spine-section reveal" id="experience">
+  <div class="wrap">
+    <div class="spine-tag"><span class="id">REQ-03</span><span class="sep">/</span>EXPERIENCE</div>
+    <h2 class="h">Professional experience</h2>
+    <div class="tl">
+
+      <div class="tl-item">
+        <div class="when">Apr 2025 — Present</div>
+        <h3>Software Engineer</h3>
+        <div class="org">Prospecta Technologies</div>
+        <div class="context">Aviation safety &amp; compliance platforms (AviatorSMS) — requirements-heavy, regulation-driven environment</div>
+        <ul>
+          <li>Collaborated closely with product managers, QA, and business analysts on requirement walkthroughs, translating DGCA regulatory and compliance requirements into functional specs for permit issuance, renewal, and violation-tracking workflows.</li>
+          <li>Built the HIRA (Hazard Identification &amp; Risk Assessment) module — multi-tier escalation workflows and validation rules feeding a centralized Central Risk Register for leadership visibility.</li>
+          <li>Documented and built audit-trail and compliance-reporting logic so every permit and hazard record could be traced and validated against regulatory requirements — direct exposure to how requirements traceability holds up in a live system.</li>
+          <li>Built platform enhancements for enterprise deployments (Noida International Airport, Adani Airports), implementing requirements passed down through the product team across greenfield and multi-hub operations.</li>
+          <li>Reduced client-reported defects by 25% through systematic root-cause analysis — first-hand experience with how ambiguous requirements upstream become costly rework downstream.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="when">Sep 2023 — Oct 2024</div>
+        <h3>Software Developer</h3>
+        <div class="org">Areca Embedded Systems Pvt Ltd</div>
+        <div class="context">Railway IoT &amp; simulation systems — real-time monitoring and operational tooling</div>
+        <ul>
+          <li>Gathered operational requirements from railway maintenance stakeholders to design a Railway Water Level Improvement System, defining threshold-based alert logic and historical reporting requirements for compliance audits.</li>
+          <li>Translated real-world train operation and physics requirements from domain experts into a high-fidelity Virtual Loco Simulator, iterating based on post-deployment stakeholder feedback.</li>
+          <li>Optimized SQL data structures and query performance, directly improving reporting reliability used by operations and compliance teams.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="when">Dec 2023 — Jan 2024</div>
+        <h3>Machine Learning Intern</h3>
+        <div class="org">Bharat Intern</div>
+        <ul>
+          <li>Built an Iris species classification model and a movie recommendation system, applying structured data analysis, evaluation, and requirements-driven model tuning using Python and scikit-learn.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="when">Nov 2023 — Dec 2023</div>
+        <h3>Cloud Development &amp; Deployment Intern</h3>
+        <div class="org">Internship Studio</div>
+        <ul>
+          <li>Deployed and configured AWS cloud infrastructure (EC2, S3, IAM) to support ROS-based robotics simulation, documenting setup requirements for repeatable deployment.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="spine-section reveal" id="project">
+  <div class="wrap">
+    <div class="spine-tag"><span class="id">REQ-04</span><span class="sep">/</span>APPLIED BA PRACTICE</div>
+    <h2 class="h">Personal project</h2>
+    <div class="project-card">
+      <div class="project-top">
+        <h3>VizagAlert — Civic Complaint Management Concept</h3>
+        <span class="badge-demo">Prototype demo · dummy data</span>
+      </div>
+      <p class="project-desc">A concept for a civic complaint-management platform spanning 6 municipal departments in Visakhapatnam, built as a prototype demo for pitch purposes — not a live, functional deployment. Personal project, Apr 2026 – present.</p>
+      <div class="feature-row">
+        <span class="feature-tag">Guest-mode reporting</span>
+        <span class="feature-tag">GPS / timestamp-tagged evidence</span>
+        <span class="feature-tag">Super Admin audit trail</span>
+      </div>
+      <ul class="project-list">
+        <li>Gathered feedback and requirements from my CEO and colleagues across multiple rounds, doing root-cause analysis on the problems raised and reworking scope and features based on their input.</li>
+        <li>Applied concepts from the Business Analysis Fundamentals course — requirements gathering, process mapping — to a self-directed project as hands-on practice, outside any formal client or stakeholder engagement.</li>
+        <li>Scoped functional features and iterated the design based on rounds of feedback.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="spine-section reveal" id="credentials">
+  <div class="wrap">
+    <div class="spine-tag"><span class="id">REQ-05</span><span class="sep">/</span>CERTIFICATIONS</div>
+    <h2 class="h">Certifications &amp; continuing education</h2>
+    <div class="cert-grid">
+      <div class="cert"><span class="name">Business Analysis Fundamentals — Alison</span><span class="date">Jun 2026</span></div>
+      <div class="cert"><span class="name">Critical Thinking in the AI Era — HP LIFE</span><span class="date">Feb 2026</span></div>
+      <div class="cert"><span class="name">SQL (Intermediate) Certified — HackerRank</span><span class="date">—</span></div>
+      <div class="cert"><span class="name">OCI 2025 Certified Generative AI Professional — Oracle</span><span class="date">Sep 2025–27</span></div>
+      <div class="cert"><span class="name">OCI 2025 Certified AI Foundations Associate — Oracle</span><span class="date">Aug 2025–27</span></div>
+      <div class="cert"><span class="name">OCI 2024 Certified AI Foundations Associate — Oracle</span><span class="date">Dec 2024–26</span></div>
+      <div class="cert"><span class="name">DevOps Beginners to Advanced — Udemy</span><span class="date">CI/CD · K8s · Docker</span></div>
+      <div class="cert"><span class="name">National Qualifier Test (NQT) — TCS iON</span><span class="date">—</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="spine-section reveal" id="education">
+  <div class="wrap">
+    <div class="spine-tag"><span class="id">REQ-06</span><span class="sep">/</span>EDUCATION &amp; LANGUAGES</div>
+    <div class="two-col">
+      <div class="edu">
+        <h3>B.Tech, Electrical and Electronics Engineering</h3>
+        <div class="org">Raghu Engineering College</div>
+        <div class="when">Jun 2018 — Jul 2022 · Grade: A</div>
+      </div>
+      <div class="langs">
+        <div class="lang-row"><span>English</span><span class="lvl">Professional working proficiency</span></div>
+        <div class="lang-row"><span>Telugu</span><span class="lvl">Native / bilingual</span></div>
+        <div class="lang-row"><span>Hindi</span><span class="lvl">Elementary</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Let's talk about where a BA who can read the codebase fits on your team.</h2>
+      <div class="contact-links">
+        <a href="mailto:budumurusaibalaji13@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/sai-balaji-budumuru" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/budumuru-sai-balaji" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Visakhapatnam, Andhra Pradesh, India</span>
+      <span>Open to Remote / Hybrid — Bengaluru · Hyderabad · Visakhapatnam · Chennai</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
